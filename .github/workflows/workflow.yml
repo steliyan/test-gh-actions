@@ -1,0 +1,22 @@
+name: Workflow
+
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        description: "PR number"
+        type: number
+        required: false
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number"
+        type: number
+        required: false
+
+jobs:
+  workflow:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: GitHub inputs
+        run: echo ${{ toJSON(inputs) }}
