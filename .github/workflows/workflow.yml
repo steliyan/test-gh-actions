@@ -17,6 +17,10 @@ on:
 jobs:
   workflow:
     runs-on: ubuntu-24.04
+    environment: production
     steps:
       - name: GitHub inputs
         run: echo ${{ toJSON(inputs) }}
+
+      - name: GitHub secret
+        run: echo ${{secrets.FOO}}
