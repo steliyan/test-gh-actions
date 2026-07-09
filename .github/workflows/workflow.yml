@@ -20,7 +20,9 @@ jobs:
     environment: production
     steps:
       - name: GitHub inputs
-        run: echo ${{ toJSON(inputs) }}
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+        run: echo "$INPUTS"
 
       - name: GitHub secret
         run: echo ${{secrets.FOO}}
