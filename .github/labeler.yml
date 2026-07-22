@@ -1,0 +1,7 @@
+bug:
+- changed-files:
+  - any-glob-to-any-file: '*'
+
+wontfix:
+- changed-files:
+  - any-glob-to-any-file: 'flake.nix'
