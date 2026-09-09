@@ -1,0 +1,22 @@
+name: Deploy production environments
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to ${{ matrix.environment }}
+    runs-on: ubuntu-24.04
+    environment: ${{ matrix.environment }}
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - prod-1
+          - prod-2
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Deploy to ${{ matrix.environment }}
+        run: echo "Deploying to ${{ matrix.environment }}"
