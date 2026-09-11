@@ -8,6 +8,9 @@ jobs:
     name: Deploy to ${{ matrix.environment }}
     runs-on: ubuntu-24.04
     environment: ${{ matrix.environment }}
+    concurrency:
+      group: deploy-${{ matrix.environment }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
