@@ -10,6 +10,7 @@ jobs:
     environment: ${{ matrix.environment }}
     concurrency:
       group: deploy-${{ matrix.environment }}
+      queue: max
       cancel-in-progress: false
     strategy:
       fail-fast: false
